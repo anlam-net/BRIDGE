@@ -111,6 +111,18 @@ Change the files in the lab's folder and push; its CI checks the change. When th
 new version, publish the images again (`publish.py -d`), rebuild the imodule with all the labs and
 upload it to the `imodule` release (`--clobber` replaces the old file), as in steps 3 and 4.
 
+Labtainer never refreshes an installed lab by itself. Students who installed an earlier version update
+it with
+
+```bash
+stoplab <lab>          # saves the work in ~/labtainer_xfer/<lab>
+imodule -u             # downloads the new lab definitions (config/, instr_config/, docs/)
+removelab.py <lab>     # deletes the old containers and images
+labtainer -r <lab>     # downloads the new images and starts the lab
+```
+
+and instructors run `imodule -u` before `gradelab`.
+
 ## License
 
 [MIT](LICENSE). Every lab folder carries its own `LICENSE` with the authors of the lab and the terms of
