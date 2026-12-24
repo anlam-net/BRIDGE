@@ -18,7 +18,7 @@
 "An HTTP flood", "A DNS reflection", "A SYN flood", "A UDP-Lag flood"
 2, MultipleChoice, "The other flagged flows had 12-13 packets, each with an HTTP request. What type of attack is this?", D,
 "An HTTP flood sends requests that look legitimate to exhaust the application itself.",
-"Flows that carry an HTTP request are part of an HTTP flood, an application-layer attack (Section 1.1 and Section 10, hint).", "",
+"Flows that carry an HTTP request are part of an HTTP flood, an application-layer attack (Section 2.1 and Section 10, hint).", "",
 "A volumetric attack on the link", "A protocol attack on TCP state", "A reflection attack via DNS", "An application-layer attack"
 3, MultipleChoice, "In Step 2, 130,958 of the 153,710 samples were DDoS. What was done before the data was split?", A,
 "Balancing keeps as many DDoS as benign samples (45,504 in total), so the model cannot score well by always predicting the larger class.",
