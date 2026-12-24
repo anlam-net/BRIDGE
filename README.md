@@ -29,6 +29,21 @@ labtainer <lab>            # for example: labtainer lucid-ddos
 The images are pulled from Docker Hub (`anlamnetlab/<lab>.<container>.student`) on the first start.
 The student manual of every lab is linked from its README and opens when the lab starts.
 
+## Docker Hub images
+
+The images of all BRIDGE labs are in the Docker Hub namespace
+[`anlamnetlab`](https://hub.docker.com/u/anlamnetlab). Docker Hub has no folders, so the lab name
+groups them, as the lab folders do here: Labtainer names every image
+`anlamnetlab/<lab>.<container>.student` (`REGISTRY anlamnetlab` in the lab's `config/start.config`).
+
+| Folder | Images |
+| --- | --- |
+| `DDoS_Lab/` | `anlamnetlab/lucid-ddos.server.student`, `.attacker1.student`, `.attacker2.student`, `.client.student` |
+
+Give every image the short description `BRIDGE · <Folder>: <container> container of the <lab>
+Labtainer lab` and link the lab's folder in its overview, so the images can be traced back to this
+repository.
+
 ## Working on the labs
 
 **Get the repository.** BRIDGE is a SHA-256 git repository: use Git 2.29 or newer (`git --version`);
@@ -87,7 +102,8 @@ LICENSE                       license of the repository (MIT)
    release of this repository (`gh release upload imodule imodule.tar --clobber`). The imodule carries
    all the published labs, so build it with every BRIDGE lab committed, not only the new one. Details:
    [`DDoS_Lab/README.md`](DDoS_Lab/README.md), "Publishing a new version".
-5. **This README.** Add or update the lab's row in the [Labs](#labs) table.
+5. **This README.** Add or update the lab's row in the [Labs](#labs) table and its images in the
+   [Docker Hub images](#docker-hub-images) table.
 
 ## Updating a lab
 
