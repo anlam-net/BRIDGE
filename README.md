@@ -32,7 +32,9 @@ The images are pulled from Docker Hub (`anlamnetlab/<lab>.<container>.student`) 
 1. Put the lab in a new top-level folder (for example `New_Lab/`), with its Labtainer lab folder,
    a README and its developer tools.
 2. Add `.github/workflows/new-lab.yml` with `paths: ['New_Lab/**']` and
-   `defaults.run.working-directory: New_Lab` (see `ddos-lab.yml`).
+   `defaults.run.working-directory: New_Lab` (see `ddos-lab.yml`). BRIDGE is a SHA-256 git
+   repository and `actions/checkout` supports only SHA-1 ones: check out with the `Checkout` step of
+   `ddos-lab.yml` (plain `git`, with `working-directory: .`) instead.
 3. Publish the images with Labtainer's `distrib/publish.py -d`, commit the lab in the VM's
    `$LABTAINER_DIR/labs` repository next to the other BRIDGE labs, run `create-imodules.sh` and upload
    the one `imodule.tar` to the `imodule` release of this repository (details in
