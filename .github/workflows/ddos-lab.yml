@@ -12,6 +12,7 @@ name: DDoS_Lab
 # Runs only when the DDoS lab (or this workflow) changes; the other BRIDGE labs have their own workflows.
 on:
   push:
+    branches: ['**']           # not the imodule release tag
     paths: ['DDoS_Lab/**', '.github/workflows/ddos-lab.yml']
   pull_request:
     paths: ['DDoS_Lab/**', '.github/workflows/ddos-lab.yml']
@@ -30,7 +31,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        # BRIDGE is a SHA-256 repository; actions/checkout supports only SHA-1 ones
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $AUTH" fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - run: python3 tools/static_checks.py
       - run: python3 tools/test_capture_check.py     # the cross-check of the progress record
 
@@ -39,7 +50,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        # BRIDGE is a SHA-256 repository; actions/checkout supports only SHA-1 ones
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $AUTH" fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - name: Build developer images
         run: tools/build_images.sh
       - name: Lab pipeline (stage checks, determinism, normalization ordering)
@@ -50,7 +71,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        # BRIDGE is a SHA-256 repository; actions/checkout supports only SHA-1 ones
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $AUTH" fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - name: Build developer images
         run: tools/build_images.sh
       - name: Train the default model
@@ -72,7 +103,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        # BRIDGE is a SHA-256 repository; actions/checkout supports only SHA-1 ones
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $AUTH" fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - name: Build developer images
         run: tools/build_images.sh
       - name: Lab sheet (all runs against the reference results)
