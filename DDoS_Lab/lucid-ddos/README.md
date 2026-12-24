@@ -5,7 +5,7 @@ Every script is responsible for one learning outcome. It writes its output to a 
 parameters. Training and evaluation run single-threaded with seed 42 and deterministic PyTorch.
 
 This folder is a standard Labtainer lab. Students add it once with
-`imodule https://github.com/anlam-net/DDoS_Lab/releases/download/imodule/imodule.tar`
+`imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/imodule.tar`
 (made by Labtainer's `create-imodules.sh`) and start it with `labtainer lucid-ddos`, which pulls the
 images on the first start from the registry of `config/start.config` (`REGISTRY anlamnetlab`:
 `anlamnetlab/lucid-ddos.<container>.student`, published with Labtainer's `distrib/publish.py`; see
@@ -347,7 +347,7 @@ The lab opens in labedit (File → Open Lab → `labs/lucid-ddos`):
 - `config/about.txt` and `config/keywords.txt` are the lab description and keywords labedit asks
   for. The lab manual is `docs/lucid-ddos.pdf`; the imodule ships it with the lab.
 
-## Developer checks and CI (plain Docker, see `../tools/` and `../.github/workflows/ci.yml`)
+## Developer checks and CI (plain Docker, see `../tools/` and `../../.github/workflows/ddos-lab.yml`)
 
 - `static_checks.py`: syntax, no secrets, no Turkish text, Labtainer layout, labedit rules, the
   assessment (checkpoints, prestop, quizzes), dataset, the student manual in `docs/`.

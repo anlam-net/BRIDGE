@@ -45,7 +45,7 @@ post-incident report. Labtainer links to it when the lab starts.
 Students, in the `labtainer-student` terminal of a Labtainer VM:
 
 ```bash
-imodule https://github.com/anlam-net/DDoS_Lab/releases/download/imodule/imodule.tar   # once
+imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/imodule.tar   # once
 labtainer lucid-ddos
 ```
 
@@ -96,7 +96,8 @@ tools/build_lab_dataset.sh     # downloads the CIC-DDoS2019 sample, re-records t
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push and pull request: static checks, the lab pipeline,
+`.github/workflows/ddos-lab.yml` at the root of the BRIDGE repository runs on every push and pull
+request that changes `DDoS_Lab/` (in this folder): static checks, the lab pipeline,
 the whole lab sheet against the reference results (and the CPU it ran on) and the post-lab. It does
 not build or publish the Labtainer images or the imodule; they are published with Labtainer's own
 tools (next section).
@@ -123,8 +124,10 @@ cd $LABTAINER_DIR/distrib && ./publish.py -d -l lucid-ddos
 create-imodules.sh
 ```
 
-Then upload `$LABTAINER_DIR/imodule.tar` to the GitHub release `imodule` of this repository (the URL
-students give to `imodule`). Use `-d`: the lab names its registry in `start.config`, and Labtainer's test
+Then upload `$LABTAINER_DIR/imodule.tar` to the GitHub release `imodule` of the BRIDGE repository (the
+URL students give to `imodule`). One imodule can carry several labs: `create-imodules.sh` packs every lab
+committed in `$LABTAINER_DIR/labs`, so when the other BRIDGE labs are published, commit them there too
+and upload the one `imodule.tar`. Use `-d`: the lab names its registry in `start.config`, and Labtainer's test
 registry (Lab Designer User Guide, section 9.2) applies only to labs without a `REGISTRY` entry.
 
 ## License

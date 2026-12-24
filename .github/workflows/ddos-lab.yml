@@ -1,4 +1,4 @@
-name: CI
+name: DDoS_Lab
 
 # static          fast repository checks (syntax, secrets, English, Labtainer layout, labedit rules) and
 #                 the tests of the progress-record cross-check (tools/test_capture_check.py)
@@ -7,16 +7,23 @@ name: CI
 # postlab         live detection + blocking against the replayed validation traffic, report checks
 #
 # The Labtainer images and the imodule are not built here: they are published with Labtainer's own
-# tools (distrib/publish.py, create-imodules.sh), see "Publishing a new version" in README.md.
+# tools (distrib/publish.py, create-imodules.sh), see "Publishing a new version" in DDoS_Lab/README.md.
 
+# Runs only when the DDoS lab (or this workflow) changes; the other BRIDGE labs have their own workflows.
 on:
   push:
+    paths: ['DDoS_Lab/**', '.github/workflows/ddos-lab.yml']
   pull_request:
+    paths: ['DDoS_Lab/**', '.github/workflows/ddos-lab.yml']
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ddos-lab-${{ github.ref }}
   cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: DDoS_Lab
 
 jobs:
   static:
@@ -56,8 +63,8 @@ jobs:
         with:
           name: postlab-report
           path: |
-            lucid-ddos/server/results/detect.log
-            lucid-ddos/server/results/incident_report.txt
+            DDoS_Lab/lucid-ddos/server/results/detect.log
+            DDoS_Lab/lucid-ddos/server/results/incident_report.txt
           if-no-files-found: ignore
 
   labsheet:
@@ -75,6 +82,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lab-sheet-log
-          path: lucid-ddos/server/results/lab_sheet.log
+          path: DDoS_Lab/lucid-ddos/server/results/lab_sheet.log
           if-no-files-found: ignore
 
