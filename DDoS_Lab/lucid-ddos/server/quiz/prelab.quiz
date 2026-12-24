@@ -1,0 +1,70 @@
+#
+# lucid-ddos pre-lab quiz: multiple choice (Labtainer quiz format with the MultipleChoice and Survey
+# types of the Labtainer quiz module, https://github.com/CRADLEUM/Labtainer-quiz_module).
+# Take it before the lab:
+#   in the server terminal:     python3 quiz.py prelab           (graded: the first attempt goes to the
+#                                                               instructor's gradelab report)
+#   on the Labtainer VM:        quiz -l lucid-ddos -q prelab     (with the quiz module: the answers are
+#                                                               saved and added to the .lab file)
+# Format: ID, MultipleChoice, "Question", answer letter, "Right message", "Wrong message", prerequisite,
+# "Option A", "Option B", ...  (no blank lines; a line ending with ',' continues the entry).
+# server/quiz/prelab.quiz must stay identical to this file (tools/static_checks.py checks it).
+#
+0, Preface,
+"Pre-lab quiz: DDoS attacks, flow-based detection, the LUCID CNN and the case study. For every question, type the letter of the one correct option. The quiz checks whether you are ready for the lab; the theory is in Sections 1-4 of the manual."
+1, MultipleChoice, "What kind of attack is a SYN flood?", B,
+"It fills the server's table of half-open TCP connections.",
+"A SYN flood is a protocol attack that fills the table of half-open TCP connections; the HTTP flood is the application-layer attack (Section 1.1).", "",
+"An application-layer flood of valid HTTP requests", "A protocol attack with half-open TCP connections", "A reflection attack that amplifies DNS answers", "A brute-force attack on the server's passwords"
+2, MultipleChoice, "Besides making a service unavailable, which of these is also an effect of a DDoS attack?", D,
+"A DDoS attack can keep the security team busy while another attack, such as a data theft, takes place.",
+"A DDoS attack overloads a service; by itself it does not delete data, infect users or steal passwords. It can, however, keep the security team busy while another attack, such as a data theft, takes place (Section 1.2).", "",
+"It can permanently delete the server's data", "It can infect every user of the server", "It can reveal the server's passwords", "It can cover another attack, e.g. a data theft"
+3, MultipleChoice, "Which packets belong to the same (bidirectional) flow?", C,
+"Packets are grouped by their 5-tuple in both directions, so a request and its answer are seen together.",
+"Flows are bidirectional: both directions of a conversation are grouped by the same 5-tuple (Section 1.6).", "",
+"All packets between the same two hosts", "All packets that arrive within the same second", "Packets with the same 5-tuple, either way", "Only the client's packets to the server's port"
+4, MultipleChoice, "On which data are the minimum and maximum of the global normalization measured?", A,
+"The scaling is always fitted on the training split only.",
+"The scaling is fitted on the training split only; fitting it on the test data would leak information about the test set into training (data leakage, Section 2.4).", "",
+"On the training split only", "On the test split, to use the full range", "On all splits together", "On the live traffic of the post-lab"
+5, MultipleChoice, "A detector counts the packets of every source address and raises an alarm above a threshold. Which attack does it miss?", D,
+"Spread over many addresses, every single source stays under the per-source limit.",
+"A distributed attack keeps every source under the per-source limit, so the threshold detector misses it (Section 1.3; you will test this in Experiment 4).", "",
+"A SYN flood from one very fast source", "A UDP flood sent by a single host", "An ICMP flood from one host at full speed", "A botnet, each bot under the threshold"
+6, MultipleChoice, "The limit of a threshold detector is set too low. What happens?", B,
+"Thresholds must be tuned for every network: too low, and busy legitimate users or a flash crowd are blocked.",
+"Too low a limit blocks busy legitimate users or a flash crowd; too high a limit lets the attack pass (Section 1.3).", "",
+"The attack passes unnoticed", "Busy legitimate users are blocked", "The detector stops counting packets", "Only botnet attacks are detected"
+7, MultipleChoice, "How does the convolution kernel of the LUCID CNN move over a sample?", A,
+"Each kernel covers 3 consecutive packets and all f features.",
+"The kernel is 3 x f: it covers all features and slides only along the packets, so the order of the packets matters (Section 3.2).", "",
+"3 x f, sliding along the packet axis only", "3 x 3, sliding along packets and features", "1 x f, one packet at a time, order ignored", "n x f, one kernel covering the whole sample"
+8, MultipleChoice, "What does the recall of a DDoS detector measure?", C,
+"Recall (true positive rate) is the share of the real DDoS samples that were caught.",
+"Recall is the share of the real DDoS samples that were caught. The share of flagged samples that are DDoS is the precision, the share of benign samples flagged is the false positive rate (Section 3.4).", "",
+"The share of flagged samples that are DDoS", "The share of benign samples it flagged", "The share of real DDoS samples it caught", "The share of all samples it got right"
+9, MultipleChoice, "What does a machine learning detector such as LUCID do that a classical detector does not?", C,
+"It learns from labelled examples what attack traffic looks like, without fixed limits.",
+"Counting packets against a limit, matching known attack patterns and comparing with a normal baseline are classical methods; a machine learning model learns from labelled examples what attack traffic looks like (Sections 1.3-1.4).", "",
+"Counts packets per source against a limit", "Compares packets with known attack tools", "Learns from labelled flows how attacks look", "Compares traffic with a normal baseline"
+10, MultipleChoice, "What is an advantage of classical threshold rules over a learned model?", D,
+"Classical rules are fast and easy to explain.",
+"Classical rules are fast and easy to explain, but they miss botnets, do not know new attack tools and must be tuned for every network (Section 1.3).", "",
+"They catch attacks spread over many bots", "They recognise new attack tools at once", "They need no tuning for each network", "They are fast and easy to explain"
+11, MultipleChoice, "A model scores 100 % on the test split because it memorised the attacker's IP address. What happens when the attacker uses another address?", B,
+"This is shortcut learning; Experiment 2 will make it visible.",
+"In a recorded dataset the attacker always uses the same address, so memorising it works on the test split but fails on a new address (shortcut learning, Section 2.2; you will see it in Experiment 2).", "",
+"It still detects it, as its test score was 100 %", "It fails: it had learned an address shortcut", "It adapts by retraining itself on the new address", "It blocks every address it has not seen before"
+12, MultipleChoice, "The 95 % confidence intervals of two runs overlap. What can you conclude?", A,
+"Overlapping intervals mean the difference may be due to the particular test samples.",
+"When the intervals overlap, the difference between the two runs may come from the particular test samples, so it cannot be claimed from the intervals alone (Section 3.4).", "",
+"The difference may be due to the samples", "The run with the higher value is better", "The two runs perform equally well", "The two runs used different test samples"
+13, MultipleChoice, "In the case study, why must the analyst be careful when blocking addresses?", C,
+"Legitimate users must not be cut off: blocking the wrong host is a security incident in itself.",
+"The constraint of the case study is that legitimate users must not be cut off; blocking the wrong host is a security incident in itself (Section 4.1).", "",
+"A blocked address can never be unblocked", "The firewall holds only one rule at a time", "Blocking a legitimate user is an incident too", "Blocking stops the model from classifying"
+14, MultipleChoice, "Why does the live detector of the post-lab classify the open time window again every few seconds?", B,
+"So that attackers are blocked while the attack is still going on.",
+"The live detector does not wait for the end of the window: it classifies the open window again every few seconds, so attackers are blocked while the attack is still going on (Sections 1.5 and 4.2).", "",
+"To train the model again on the new traffic", "To block attackers while the attack runs", "To change the window length t over time", "To send each alert to the legitimate client"
