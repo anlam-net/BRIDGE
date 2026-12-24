@@ -51,16 +51,20 @@ labtainer lucid-ddos
 
 As with every Labtainer lab, `labtainer lucid-ddos` downloads the container images on the first start
 from the Docker Hub registry named in `config/start.config` (`REGISTRY anlamnetlab`), i.e. the
-repositories `anlamnetlab/lucid-ddos.<container>.student`. Labtainer keeps using local images; after a
-new version was published, students get it with Labtainer's `removelab.py`, which deletes the lab's
-containers and images so that the next start pulls the new ones (`-r` also drops Labtainer's cached
-copy of `start.config`):
+repositories `anlamnetlab/lucid-ddos.<container>.student`. Labtainer never refreshes an installed lab by
+itself: neither its definition (`config/`, `instr_config/`, `docs/`, which come with the imodule) nor its
+images. After a new version was published, students get it with `imodule -u`, which downloads the new
+lab definition, and Labtainer's `removelab.py`, which deletes the lab's containers and images so that the
+next start pulls the new ones (`-r` also drops Labtainer's cached copy of `start.config`):
 
 ```bash
 stoplab lucid-ddos             # saves the work in ~/labtainer_xfer/lucid-ddos
+imodule -u                     # downloads the new lab definition (settings, grading, manual)
 removelab.py lucid-ddos        # deletes the containers (the lab work) and the images of the lab
 labtainer -r lucid-ddos
 ```
+
+Instructors run `imodule -u` too before grading, so that `gradelab` uses the new lab definition.
 
 Instructors put the submitted archives (`<student>.lucid-ddos.lab`) in `~/labtainer_xfer/lucid-ddos` and run,
 in the `labtainer-instructor` terminal:
