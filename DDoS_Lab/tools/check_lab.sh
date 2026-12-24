@@ -1,7 +1,7 @@
 #!/bin/bash
 # End-to-end check of the staged LUCID lab (lucid-ddos/server), all on 1 CPU, seed 42.
 # Runs the pipeline once, verifies every preprocessing stage with check.py, confirms the
-# normalization experiment produces the expected ordering, and checks that training is
+# normalization analysis produces the expected ordering, and checks that training is
 # deterministic (same model twice) and inference deterministic (same predictions twice).
 # Prints PASS/FAIL per check. Needs the lucid-server image.
 set -u
@@ -57,7 +57,7 @@ sys.exit(0 if r[0]["feature"] not in ("src_ip", "dst_ip", "src_port", "dst_port"
 PY
 rm -f "$SRV/results/plots/explain_m.png"
 
-echo "== normalization experiment: final training loss raw > theoretical > global"
+echo "== normalization analysis: final training loss raw > theoretical > global"
 rm -rf "$SRV/$W/reg"
 for m in none theoretical global batchnorm; do
   $R sh -c "python3 03_normalize.py --in $W/02 --mode $m --out $W/n_$m >/dev/null &&

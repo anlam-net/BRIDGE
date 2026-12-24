@@ -40,7 +40,7 @@ for m in none theoretical batchnorm; do
   L python3 07_infer.py --model models/${m}.pt --data work/05_shape_${m}_lucid --split test --out results/${m}.csv
   L python3 08_evaluate.py --pred results/${m}.csv --name $m --group normalization --model models/${m}.pt
 done
-# experiment 3: features, on the lab network (scaling fitted on it, trained on it, tested on it)
+# Analysis 2: features, on the lab network (scaling fitted on it, trained on it, tested on it)
 L python3 03_normalize.py --in work/02_flows --mode global --fit-on lab --out work/03_norm_global_lab
 L python3 check.py --stage normalize --dir work/03_norm_global_lab   # extra check, not in the manual (not counted)
 for s in lucid lucid_ids ids_only; do
@@ -66,7 +66,7 @@ L python3 08_evaluate.py --pred results/classical_syn_bots50.csv --name "syn thr
 L python3 15_explain.py --model models/global.pt --data work/05_shape_global_lucid
 L python3 15_explain.py --model models/lab_lucid_ids.pt --data work/05_shape_lab_lucid_ids --source lab
 L python3 15_explain.py --model models/global_lucid_n3.pt --data work/05_shape_global_lucid_n3
-# experiment 6: training on another network
+# Analysis 6: training on another network
 L python3 03_normalize.py --in work/02_flows --mode global --fit-on cic --out work/03_norm_global_cic
 L python3 check.py --stage normalize --dir work/03_norm_global_cic   # extra check, not in the manual (not counted)
 L python3 04_features.py --in work/03_norm_global_cic --set lucid --out work/04_feat_cic_lucid

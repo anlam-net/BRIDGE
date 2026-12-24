@@ -6,7 +6,7 @@ Attack Detection", IEEE TNSM 2020), step by step, on one CPU.
 
 Students go through the detection pipeline one script at a time – time windows, bidirectional flows,
 normalization, feature selection, shaping, training, inference and evaluation – and compare the
-results of their choices in figures with 95 % confidence intervals. Six experiments compare the
+results of their choices in figures with 95 % confidence intervals. Six analyses compare the
 normalization (none, theoretical as in the paper, global, batchnorm), the feature set (shortcut
 learning on IP addresses), the number of packets per sample, a classical threshold detector, an
 explanation of the model's decisions (permutation importance) and training on another network.
@@ -20,7 +20,7 @@ ICCST 2019) together with a recording of the lab network (benign users, SYN and 
 network the post-lab defends. Source, citation and licence: `lucid-ddos/server/home_tar/data/README.txt`.
 
 The student manual is [`lucid-ddos/docs/lucid-ddos.pdf`](lucid-ddos/docs/lucid-ddos.pdf): theory,
-setup, every command with its expected output, the experiments, the post-lab and the
+setup, every command with its expected output, the analyses, the post-lab and the
 post-incident report. Labtainer links to it when the lab starts.
 
 ## Repository layout

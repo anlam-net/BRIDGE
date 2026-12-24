@@ -11,7 +11,7 @@ items satisfy each rule; the score is the share of rules that pass completely. A
 lab (progress.py, Labtainer) only in the folder above, made with the settings of the lab sheet; a
 check of that folder made with other settings warns and names the option to fix.
 
-After the experiments, compare your runs with the reference results of the lab:
+After the analyses, compare your runs with the reference results of the lab:
   python3 check.py --stage results   --dir results
 The lab is deterministic (seed 42), so every run of the lab sheet has one expected result. For
 every reference run in results/registry.json the settings (normalization, features, n, or the
@@ -32,7 +32,7 @@ def ratio(ok, total):
 
 # The folders and settings of Steps 1-5 of the lab sheet. A step's checkpoint (progress.py) and its
 # Labtainer goal count only a check of this folder made with these settings; checks of other folders
-# (the experiments) are not counted, and a lab-sheet folder made with other settings gets a warning.
+# (the analyses) are not counted, and a lab-sheet folder made with other settings gets a warning.
 # Every pipeline.json repeats the settings of the steps before it, so each step adds its own.
 SHEET_PCAPS = ["cic_ddos2019_sample.pcap.gz", "lab_traffic.pcap.gz"]
 SHEET = [

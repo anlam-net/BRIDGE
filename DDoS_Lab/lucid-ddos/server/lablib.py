@@ -22,7 +22,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 # library) use AVX-512 code on processors that have it, which rounds differently than the AVX2 code of
 # other processors (one training of the lab, lucid_ids, got stuck on an AVX-512 machine; on an Intel
 # AVX-512 processor the models differed slightly, enough to change the permutation importance of
-# Experiment 5). Limit all three to AVX2 when the processor has it; the settings are upper limits and
+# Analysis 5). Limit all three to AVX2 when the processor has it; the settings are upper limits and
 # change nothing on AVX2 processors. MKL reads its setting when PyTorch is loaded, after lablib.
 try:
     with open("/proc/cpuinfo") as _fh:

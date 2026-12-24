@@ -1,7 +1,7 @@
 """Step 9 – Compare runs in a figure (for the written analysis).
 
 Learning outcome: reading a chart with confidence intervals and explaining a difference.
-For every experiment group (normalization, features, shape, classical, ...) one figure is drawn from
+For every analysis group (normalization, features, shape, classical, ...) one figure is drawn from
 results/registry.json (written by 08_evaluate.py):
   left    test accuracy, F1 and false-positive rate of every run; the error bars are the 95 %
           bootstrap confidence intervals

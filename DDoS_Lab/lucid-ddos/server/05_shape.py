@@ -11,7 +11,7 @@ It also writes test_newaddr.npz: the same test flows, but the attacker and the b
 have swapped addresses (the attacker now uses an address that was benign in training, e.g. a
 compromised workstation). The normalization of the pipeline is applied unchanged. If the chosen
 features contain no IP address, this file equals test.npz. Used by the feature-selection
-experiment (04_features.py) to see what a model learned from addresses.
+analysis (04_features.py) to see what a model learned from addresses.
 
 usage:  python3 05_shape.py --in work/04_feat_theoretical_lucid -n 100 --out work/05_shape_theoretical_lucid
 output: <out>/train.npz, val.npz, test.npz, test_newaddr.npz with X (samples, n, f), y, sample ids

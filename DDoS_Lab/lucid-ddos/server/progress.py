@@ -51,19 +51,19 @@ CHECKPOINTS = [
     ("features", "Step 4 - feature selection passes every rule of check.py", "python3 check.py --stage features --dir work/04_feat_global_lucid"),
     ("shape", "Step 5 - shaping passes every rule of check.py", "python3 check.py --stage shape --dir work/05_shape_global_lucid"),
     ("baseline", "Steps 6-8 - the model 'global' matches the reference", "08_evaluate.py --name global --group normalization"),
-    ("exp1_normalization", "Experiment 1 - all normalization runs match the reference", "08_evaluate.py --group normalization"),
-    ("exp2_features", "Experiment 2 - all feature selection runs match the reference", "08_evaluate.py --group features"),
-    ("exp3_shape", "Experiment 3 - all shaping runs match the reference", "08_evaluate.py --group shape"),
-    ("exp4_classical", "Experiment 4 - all classical detection runs match the reference", "08_evaluate.py --group classical"),
-    ("exp5_explain", "Experiment 5 - the three explanations match the reference", "15_explain.py"),
-    ("exp6_shift", "Experiment 6 - all runs on another network match the reference", "08_evaluate.py --group shift"),
+    ("exp1_normalization", "Analysis 1 - all normalization runs match the reference", "08_evaluate.py --group normalization"),
+    ("exp2_features", "Analysis 2 - all feature selection runs match the reference", "08_evaluate.py --group features"),
+    ("exp3_shape", "Analysis 3 - all shaping runs match the reference", "08_evaluate.py --group shape"),
+    ("exp4_classical", "Analysis 4 - all classical detection runs match the reference", "08_evaluate.py --group classical"),
+    ("exp5_explain", "Analysis 5 - the three explanations match the reference", "15_explain.py"),
+    ("exp6_shift", "Analysis 6 - all runs on another network match the reference", "08_evaluate.py --group shift"),
     ("results", "All runs of the lab sheet match the reference", "python3 check.py --stage results --dir results"),
     ("figures", "The five comparison figures were drawn", "python3 09_plot.py --groups normalization features shape classical shift"),
     ("incident", "Post-lab - only the attackers blocked, recall 100 %, FPR 0 %", "11_incident_report.py"),
     ("postlab_quiz", "Post-lab quiz answered", "python3 quiz.py postlab"),
 ]
 NAMES = [c[0] for c in CHECKPOINTS]
-# the experiment checkpoints, by the --group of 08_evaluate.py
+# the analysis checkpoints, by the --group of 08_evaluate.py
 GROUP_CHECKPOINT = {"normalization": "exp1_normalization", "features": "exp2_features", "shape": "exp3_shape",
                     "classical": "exp4_classical", "shift": "exp6_shift"}
 
@@ -284,7 +284,7 @@ def lab_start():
 def checkpoint(name, passed, score=None, part=None, parts=None):
     """One attempt at a checkpoint; the first passing attempt fixes its time.
 
-    A checkpoint made of several parts (the three explanations of Experiment 5, the five figures)
+    A checkpoint made of several parts (the three explanations of Analysis 5, the five figures)
     is passed when all `parts` part names have passed at least once: part = (part name, passed).
     """
     assert name in NAMES, name

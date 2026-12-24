@@ -1,7 +1,7 @@
 #!/bin/bash
 # Trains the model the post-lab uses by default (global min-max, LUCID features, n = 100) with the
 # lab scripts in the lucid-server developer image, on 1 CPU, seed 42:
-#   lucid-ddos/server/models/global.pt  (the model of Experiment 1, + work/ with the intermediate steps)
+#   lucid-ddos/server/models/global.pt  (the model of Analysis 1, + work/ with the intermediate steps)
 #   usage: train_default_model.sh
 set -eu
 D="docker --context default"

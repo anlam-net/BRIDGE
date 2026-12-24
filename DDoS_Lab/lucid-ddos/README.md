@@ -46,7 +46,7 @@ a model prepared differently from the data (window, flows, normalization, featur
 | 6 | `06_train.py` | Training the 2D CNN (fixed epochs, no validation; `--train-on cic/lab` uses one network only) | `models/*.pt` |
 | 7 | `07_infer.py` | Inference with a saved model (only parameters are given; `--source cic/lab` tests on one network) | `results/*.csv` |
 | 8 | `08_evaluate.py` | Metrics + 95 % bootstrap confidence intervals; appends to a registry | `results/registry.json` |
-| 9 | `09_plot.py` | Comparison figure per experiment + confidence interval table (view with `feh -. results/plots/figure1_normalization.png`; `-.` fits the figure to the window) | `results/plots/` |
+| 9 | `09_plot.py` | Comparison figure per analysis + confidence interval table (view with `feh -. results/plots/figure1_normalization.png`; `-.` fits the figure to the window) | `results/plots/` |
 | 14 | `14_classical.py` | Classical detection: a per-source threshold (SYN or packets per second in a window), tuned on the training split; `--bots K` spreads the attack over K bot addresses | `results/classical_*.csv` (+ `.sweep.json`) |
 | 15 | `15_explain.py` | What the model relies on (permutation importance) and where it fails (errors by flow length) | `results/explain_*.csv`, `results/plots/explain_*.png` |
 | – | `check.py` | Checks the rules of every preprocessing step independently; `--stage results` compares every run of the lab sheet with the reference results (settings and metrics) | table on screen |
@@ -58,7 +58,7 @@ python3 01_window.py --pcap data/cic_ddos2019_sample.pcap.gz data/lab_traffic.pc
 python3 02_flows.py  --in work/01_window --attackers 172.16.0.5 172.30.0.66 172.30.0.67 \
                      --victims 192.168.50.1 192.168.50.4 172.30.0.10 --out work/02_flows
 
-# Normalization experiment (the global run is steps 3-8 of the manual; models/global.pt is the model of the post-lab)
+# Normalization analysis (the global run is steps 3-8 of the manual; models/global.pt is the model of the post-lab)
 for m in global none theoretical batchnorm; do
   python3 03_normalize.py --in work/02_flows --mode $m
   python3 04_features.py  --in work/03_norm_$m --set lucid --out work/04_feat_${m}_lucid
@@ -68,7 +68,7 @@ for m in global none theoretical batchnorm; do
   python3 08_evaluate.py  --pred results/${m}.csv --name $m --group normalization --model models/${m}.pt
 done
 
-# Feature selection experiment (IP/port = risk of memorising addresses), on the lab network: min-max
+# Feature selection analysis (IP/port = risk of memorising addresses), on the lab network: min-max
 # fitted on its training samples (--fit-on lab), trained on them (--train-on lab), tested on them
 # (--source lab). Every model is tested twice:
 #   test          the normal test split
@@ -84,7 +84,7 @@ for s in lucid lucid_ids ids_only; do
   done
 done
 
-# Shaping experiment (n packets per sample; zero padding if shorter, cut if longer; n >= 3)
+# Shaping analysis (n packets per sample; zero padding if shorter, cut if longer; n >= 3)
 for n in 3 10 50 100; do
   python3 05_shape.py    --in work/04_feat_global_lucid -n $n --out work/05_shape_global_lucid_n$n
   python3 06_train.py    --data work/05_shape_global_lucid_n$n --model models/global_lucid_n$n.pt
@@ -132,7 +132,7 @@ shows in the training loss, see below); shaping n = 3 79.3 % · n = 10 / 50 / 10
 
 Feature selection (lab network, accuracy, test → test_newaddr): `lucid` 100 % → 100 % · `lucid_ids`
 100 % → 40.4 % · `ids_only` 100 % → 1.8 %. On the normal test split all three look perfect; once the
-addresses change, only the address-free LUCID features hold up (shortcut learning). The experiment runs
+addresses change, only the address-free LUCID features hold up (shortcut learning). The analysis runs
 on the lab network because, with one min-max scaling for both networks (whose addresses span almost the whole IPv4 range), the
 addresses of one /24 differ by less than 10^-6 after scaling and the shortcut cannot be seen; the
 address swap stays inside each network.
@@ -159,7 +159,7 @@ trains on both, and the post-lab defends the lab network.
 
 The validation split is not used for training (the number of epochs is fixed from the paper).
 Instead it is used to simulate an attack with traffic never seen in training (from the same recording,
-so it shows the model works on the lab network, not that it generalises; Experiment 6 tests that): the student's own
+so it shows the model works on the lab network, not that it generalises; Analysis 6 tests that): the student's own
 model detects and blocks it live, and the student writes a post-incident report.
 
 | Order | Script | Job |
@@ -271,9 +271,9 @@ typed line starts with it; a lab script started inside a loop, after `;`, with `
 | `lab_minutes`, `dataset_min`, `results_min`, `training_min` | Minutes from opening the lab to its end, to the end of Steps 1-5, to all runs matching the reference; minutes of all trainings (`results/gradelab/*.txt`, one line per minute, written by `progress.py`) |
 | `window_check` … `shape_check` | `check.py` stdout contains "`<stage> stage - 100 % of the rules pass (lab sheet)`": the folder of the lab sheet (`work/01_window` … `work/05_shape_global_lucid`) made with the settings of the lab sheet; a check of another folder is not counted, and a lab-sheet folder made with other settings (e.g. `-n 10`) gets a warning that names the wrong option |
 | `baseline_match` | Steps 6–8: the run `global` matches the reference |
-| `exp1_match` … `exp6_match` | Every run of the experiment matches the reference (Experiment 5: the three explanations) |
+| `exp1_match` … `exp6_match` | Every run of the analysis matches the reference (Analysis 5: the three explanations) |
 | `results_check` | `check.py --stage results`: all 23 runs of the lab sheet match the reference |
-| `normalization_compared`, `features_compared`, `shape_compared` | `09_plot.py` stdout (one figure per experiment) |
+| `normalization_compared`, `features_compared`, `shape_compared` | `09_plot.py` stdout (one figure per analysis) |
 | `address_swap_tested` | `07_infer.py` was run on the `test_newaddr` split |
 | `classical_tested`, `classical_compared` | `14_classical.py` was run with `--bots`; `09_plot.py` drew the classical figure |
 | `decisions_explained` | `15_explain.py` printed a permutation importance |

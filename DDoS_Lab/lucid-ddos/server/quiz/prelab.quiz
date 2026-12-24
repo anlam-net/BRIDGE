@@ -30,7 +30,7 @@
 "On the training split only", "On the test split, to use the full range", "On all splits together", "On the live traffic of the post-lab"
 5, MultipleChoice, "A detector counts the packets of every source address and raises an alarm above a threshold. Which attack does it miss?", D,
 "Spread over many addresses, every single source stays under the per-source limit.",
-"A distributed attack keeps every source under the per-source limit, so the threshold detector misses it (Section 1.3; you will test this in Experiment 4).", "",
+"A distributed attack keeps every source under the per-source limit, so the threshold detector misses it (Section 1.3; you will test this in Analysis 4).", "",
 "A SYN flood from one very fast source", "A UDP flood sent by a single host", "An ICMP flood from one host at full speed", "A botnet, each bot under the threshold"
 6, MultipleChoice, "The limit of a threshold detector is set too low. What happens?", B,
 "Thresholds must be tuned for every network: too low, and busy legitimate users or a flash crowd are blocked.",
@@ -53,8 +53,8 @@
 "Classical rules are fast and easy to explain, but they miss botnets, do not know new attack tools and must be tuned for every network (Section 1.3).", "",
 "They catch attacks spread over many bots", "They recognise new attack tools at once", "They need no tuning for each network", "They are fast and easy to explain"
 11, MultipleChoice, "A model scores 100 % on the test split because it memorised the attacker's IP address. What happens when the attacker uses another address?", B,
-"This is shortcut learning; Experiment 2 will make it visible.",
-"In a recorded dataset the attacker always uses the same address, so memorising it works on the test split but fails on a new address (shortcut learning, Section 2.2; you will see it in Experiment 2).", "",
+"This is shortcut learning; Analysis 2 will make it visible.",
+"In a recorded dataset the attacker always uses the same address, so memorising it works on the test split but fails on a new address (shortcut learning, Section 2.2; you will see it in Analysis 2).", "",
 "It still detects it, as its test score was 100 %", "It fails: it had learned an address shortcut", "It adapts by retraining itself on the new address", "It blocks every address it has not seen before"
 12, MultipleChoice, "The 95 % confidence intervals of two runs overlap. What can you conclude?", A,
 "Overlapping intervals mean the difference may be due to the particular test samples.",

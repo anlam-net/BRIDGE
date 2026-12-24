@@ -54,7 +54,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--pred", help="CSV written by 07_infer.py (or 14_classical.py)")
     a.add_argument("--name", required=True, help="name of this run (shown in plots)")
-    a.add_argument("--group", default="other", help="experiment group, e.g. normalization, features, shape, classical")
+    a.add_argument("--group", default="other", help="analysis group, e.g. normalization, features, shape, classical")
     a.add_argument("--model", help="model file the predictions came from (links its training log for 09_plot.py)")
     a.add_argument("--registry", default="results/registry.json")
     a.add_argument("--remove", action="store_true",
