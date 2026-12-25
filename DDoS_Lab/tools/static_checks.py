@@ -126,12 +126,12 @@ for name in ("lab_traffic.pcap.gz", "cic_ddos2019_sample.pcap.gz"):
 check("dataset source and licence documented",
       all(os.path.isfile(os.path.join(LAB, "server", "home_tar", "data", f)) for f in ("README.txt", "LICENSE-lucid-ddos.txt")))
 
-manual = os.path.join(LAB, "docs", "lucid-ddos.pdf")
+manual = os.path.join(LAB, "docs", "DDoS_Lab.pdf")
 with open(os.path.join(LAB, "docs", "read_first.txt")) as fh:
-    linked = "LAB_DOCS/lucid-ddos.pdf" in fh.read()
+    linked = "LAB_DOCS/DDoS_Lab.pdf" in fh.read()
 with open(manual, "rb") if os.path.isfile(manual) else open(os.devnull, "rb") as fh:
     is_pdf = fh.read(5) == b"%PDF-"
-check("student manual docs/lucid-ddos.pdf present and linked from read_first.txt", linked and is_pdf)
+check("student manual docs/DDoS_Lab.pdf present and linked from read_first.txt", linked and is_pdf)
 
 print(f"\n{len(failures)} check(s) failed" if failures else "\nall checks passed")
 sys.exit(1 if failures else 0)

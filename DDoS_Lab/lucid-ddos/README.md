@@ -24,7 +24,7 @@ To work on the lab, copy it into a Labtainer VM with `../tools/push_to_vm.sh` an
 | `server/home_tar/data/` | The lab dataset: `cic_ddos2019_sample.pcap.gz` (the CIC-DDoS2019 sample of the LUCID authors, 7 MB) and `lab_traffic.pcap.gz` (recorded on the lab network, 44 MB compressed, 947 MB uncompressed), with `README.txt` (source, citation) and `LICENSE-lucid-ddos.txt`. tshark reads the files directly. Kept in `home_tar/` so they are not collected as a student artifact |
 | `instr_config/` | Automatic assessment (`gradelab` for the instructor, `checkwork` for the student) |
 | `config/prelab.quiz`, `config/postlab.quiz` | The pre-lab and post-lab quizzes (Labtainer quiz format; `server/quiz/` holds identical copies) |
-| `docs/` | Student manual `lucid-ddos.pdf` (built from the LaTeX source of the manual) and `read_first.txt`, which Labtainer shows when the lab starts, with a link to the manual |
+| `docs/` | Student manual `DDoS_Lab.pdf` (built from the LaTeX source of the manual) and `read_first.txt`, which Labtainer shows when the lab starts, with a link to the manual |
 
 After every evaluation, `08_evaluate.py` prints the expected result of the run, whether the run matches it (or which
 parameter to check) and the progress over the 23 runs of the lab sheet; `15_explain.py` and
@@ -345,7 +345,7 @@ The lab opens in labedit (File → Open Lab → `labs/lucid-ddos`):
   writes (no comments, labedit's field order), so saving in labedit produces no diff.
 - **Rule:** values in `results.config` must not contain `:` – labedit splits fields on it.
 - `config/about.txt` and `config/keywords.txt` are the lab description and keywords labedit asks
-  for. The lab manual is `docs/lucid-ddos.pdf`; the imodule ships it with the lab.
+  for. The lab manual is `docs/DDoS_Lab.pdf`; the imodule ships it with the lab.
 
 ## Developer checks and CI (plain Docker, see `../tools/` and `../../.github/workflows/ddos-lab.yml`)
 
