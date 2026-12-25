@@ -2,8 +2,9 @@ name: imodule
 
 # Builds the imodules of the published BRIDGE labs from main and uploads them to the release
 # "imodule" of this repository:
-#   <lab>.tar     one lab (config/, instr_config/, docs/), for students who want only that lab:
-#                 imodule https://github.com/<owner>/BRIDGE/releases/download/imodule/<lab>.tar
+#   <Folder>.tar  one lab, named after its folder (DDoS_Lab.tar), with config/, instr_config/ and docs/
+#                 of the Labtainer lab, for students who want only that lab:
+#                 imodule https://github.com/<owner>/BRIDGE/releases/download/imodule/<Folder>.tar
 #   imodule.tar   all published labs, for students who want every BRIDGE lab (labs added later come
 #                 with `imodule -u`): imodule https://github.com/<owner>/BRIDGE/releases/download/imodule/imodule.tar
 # The labs are listed in .github/imodule-labs.txt. Run it by hand (Actions > imodule > Run workflow)
@@ -44,14 +45,14 @@ jobs:
           all=()
           while read -r path; do
             case "$path" in ''|'#'*) continue;; esac
-            lab=$(basename "$path"); parent=$(dirname "$path")
+            lab=$(basename "$path"); parent=$(dirname "$path"); folder=$(basename "$parent")
             for d in config instr_config docs; do
               test -d "$path/$d" || { echo "::error::$path/$d is missing"; exit 1; }
             done
-            $TAR -C "$parent" -cf "out/$lab.tar" "./$lab/config" "./$lab/instr_config" "./$lab/docs"
-            mkdir -p all && tar -xf "out/$lab.tar" -C all
+            $TAR -C "$parent" -cf "out/$folder.tar" "./$lab/config" "./$lab/instr_config" "./$lab/docs"
+            mkdir -p all && tar -xf "out/$folder.tar" -C all
             all+=("./$lab")
-            echo "$lab.tar: $(tar -tf out/$lab.tar | grep -vc '/$') files"
+            echo "$folder.tar ($lab): $(tar -tf out/$folder.tar | grep -vc '/$') files"
           done < .github/imodule-labs.txt
           test ${#all[@]} -gt 0
           (cd all && $TAR -cf ../out/imodule.tar "${all[@]}")

@@ -45,11 +45,11 @@ post-incident report. Labtainer links to it when the lab starts.
 Students, in the `labtainer-student` terminal of a Labtainer VM:
 
 ```bash
-imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/lucid-ddos.tar   # once
+imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/DDoS_Lab.tar   # once
 labtainer lucid-ddos
 ```
 
-`lucid-ddos.tar` carries only this lab. Students who want every BRIDGE lab add
+`DDoS_Lab.tar` (named after this folder) carries only this lab. Students who want every BRIDGE lab add
 `https://github.com/anlam-net/BRIDGE/releases/download/imodule/imodule.tar` instead; it carries this
 lab too. VMs that added that URL earlier keep getting the updates of this lab.
 
@@ -130,7 +130,7 @@ cd $LABTAINER_DIR/distrib && ./publish.py -d -l lucid-ddos
 Then merge the version into `main` of BRIDGE and run the `imodule` workflow there (Actions > imodule >
 Run workflow, or `gh workflow run imodule.yml -R anlam-net/BRIDGE`). It packs `config/`, `instr_config/`
 and `docs/` of the lab from `main`, in the layout of Labtainer's `create-imodules.sh`, and replaces
-`lucid-ddos.tar` (this lab only) and `imodule.tar` (all BRIDGE labs) in the release `imodule`, the
+`DDoS_Lab.tar` (this lab only) and `imodule.tar` (all BRIDGE labs) in the release `imodule`, the
 URLs students give to `imodule`. Use `-d`: the lab names its registry in `start.config`, and Labtainer's test
 registry (Lab Designer User Guide, section 9.2) applies only to labs without a `REGISTRY` entry.
 
