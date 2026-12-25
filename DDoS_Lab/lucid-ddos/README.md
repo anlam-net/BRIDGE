@@ -5,7 +5,7 @@ Every script is responsible for one learning outcome. It writes its output to a 
 parameters. Training and evaluation run single-threaded with seed 42 and deterministic PyTorch.
 
 This folder is a standard Labtainer lab. Students add it once with
-`imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/lucid-ddos.tar`
+`imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/DDoS_Lab.tar`
 (this lab only; `imodule.tar` in the same release carries all BRIDGE labs; both are built by the
 `imodule` workflow of BRIDGE in the layout of Labtainer's `create-imodules.sh`) and start it with `labtainer lucid-ddos`, which pulls the
 images on the first start from the registry of `config/start.config` (`REGISTRY anlamnetlab`:

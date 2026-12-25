@@ -11,19 +11,20 @@ license, so the labs can be developed side by side without touching each other.
 
 | Folder | Labtainer lab | Topic | Status | imodule |
 | --- | --- | --- | --- | --- |
-| [`DDoS_Lab/`](DDoS_Lab/) | `lucid-ddos` | CNN-based DDoS detection (LUCID) step by step, controlled experiments, live post-lab defence and post-incident report | Published | [`lucid-ddos.tar`](https://github.com/anlam-net/BRIDGE/releases/download/imodule/lucid-ddos.tar) |
+| [`DDoS_Lab/`](DDoS_Lab/) | `lucid-ddos` | CNN-based DDoS detection (LUCID) step by step, controlled experiments, live post-lab defence and post-incident report | Published | [`DDoS_Lab.tar`](https://github.com/anlam-net/BRIDGE/releases/download/imodule/DDoS_Lab.tar) |
 | – | – | Adversarial machine learning | Planned | – |
 | – | – | Blockchain | Planned | – |
 | – | – | Software vulnerabilities | Planned | – |
 
 ## Using the labs
 
-Every published lab has an imodule of its own, and one more imodule carries all of them. In the
+Every published lab has an imodule of its own, named after its folder (the imodule column of the
+[Labs](#labs) table), and one more imodule carries all of them. In the
 `labtainer-student` terminal of a Labtainer VM, add either the labs you need, one command per lab,
 
 ```bash
-imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/<lab>.tar
-# for example: imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/lucid-ddos.tar
+imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/<Name_Lab>.tar
+# for example: imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/DDoS_Lab.tar
 ```
 
 or every BRIDGE lab at once (labs published later then come with `imodule -u`):
@@ -90,7 +91,7 @@ the DDoS lab over SSH and can serve as an example for the other labs.
 
 ```
 .github/workflows/<lab>.yml   CI of one lab; runs only when that lab's folder changes
-.github/workflows/imodule.yml builds the imodules (<lab>.tar, imodule.tar) and uploads them (run by hand)
+.github/workflows/imodule.yml builds the imodules (<Name_Lab>.tar, imodule.tar) and uploads them (run by hand)
 .github/imodule-labs.txt      the published labs that go into the imodules
 <Lab_Folder>/                 one lab:
     README.md                     what the lab teaches, layout, developer tools, publishing
@@ -114,7 +115,7 @@ LICENSE                       license of the repository (MIT)
 4. **imodule.** Once the images are on Docker Hub, add `<Name_Lab>/<lab>` to
    [`.github/imodule-labs.txt`](.github/imodule-labs.txt), merge it into `main` and run the
    [`imodule`](.github/workflows/imodule.yml) workflow (Actions > imodule > Run workflow, or
-   `gh workflow run imodule.yml -R anlam-net/BRIDGE`). It builds `<lab>.tar` for every listed lab and
+   `gh workflow run imodule.yml -R anlam-net/BRIDGE`). It builds `<Name_Lab>.tar` (named after the lab folder) for every listed lab and
    `imodule.tar` with all of them, in the layout of Labtainer's `create-imodules.sh`, and uploads them
    to the `imodule` release. Do not rename the release or the files: they are the students' URLs.
 5. **This README.** Add or update the lab's row in the [Labs](#labs) table (with its imodule link) and
@@ -124,7 +125,7 @@ LICENSE                       license of the repository (MIT)
 
 Change the files in the lab's folder and push; its CI checks the change. When the students need the
 new version, publish the images again (`publish.py -d`) and run the `imodule` workflow, as in steps 3
-and 4; it replaces both the lab's `<lab>.tar` and `imodule.tar` in the release.
+and 4; it replaces both the lab's `<Name_Lab>.tar` and `imodule.tar` in the release.
 
 Labtainer never refreshes an installed lab by itself. Students who installed an earlier version update
 it with
