@@ -45,9 +45,13 @@ post-incident report. Labtainer links to it when the lab starts.
 Students, in the `labtainer-student` terminal of a Labtainer VM:
 
 ```bash
-imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/imodule.tar   # once
+imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/lucid-ddos.tar   # once
 labtainer lucid-ddos
 ```
+
+`lucid-ddos.tar` carries only this lab. Students who want every BRIDGE lab add
+`https://github.com/anlam-net/BRIDGE/releases/download/imodule/imodule.tar` instead; it carries this
+lab too. VMs that added that URL earlier keep getting the updates of this lab.
 
 As with every Labtainer lab, `labtainer lucid-ddos` downloads the container images on the first start
 from the Docker Hub registry named in `config/start.config` (`REGISTRY anlamnetlab`), i.e. the
@@ -103,8 +107,9 @@ tools/build_lab_dataset.sh     # downloads the CIC-DDoS2019 sample, re-records t
 `.github/workflows/ddos-lab.yml` at the root of the BRIDGE repository runs on every push and pull
 request that changes `DDoS_Lab/` (in this folder): static checks, the lab pipeline,
 the whole lab sheet against the reference results (and the CPU it ran on) and the post-lab. It does
-not build or publish the Labtainer images or the imodule; they are published with Labtainer's own
-tools (next section).
+not build or publish the Labtainer images; they are published with Labtainer's own tools (next
+section). The imodules are built and uploaded by the separate, hand-run workflow
+`.github/workflows/imodule.yml`.
 
 ## Publishing a new version
 
@@ -115,23 +120,18 @@ The lab is published as the Labtainer Lab Designer User Guide describes it (sect
 `.client.student`:
 
 ```bash
-# once: the labs directory of the VM becomes a git repository of its own (create-imodules.sh
-# packs the labs tracked in it)
-cd $LABTAINER_DIR/labs && git init
-# every version: copy the lab in (tools/push_to_vm.sh from this repository), clean and commit it
+# every version: copy the lab in (tools/push_to_vm.sh from this repository) and clean it
 cd $LABTAINER_DIR/labs/lucid-ddos && cleanlab4svn.py
-cd $LABTAINER_DIR/labs && git add lucid-ddos && git commit -m "lucid-ddos <version>"
 # build the images and push them to the registry of config/start.config (REGISTRY anlamnetlab):
 # <REGISTRY>/lucid-ddos.<container>.student, tags latest and base_image<id>
 cd $LABTAINER_DIR/distrib && ./publish.py -d -l lucid-ddos
-# the imodule (config/, instr_config/, docs/ of the lab): $LABTAINER_DIR/imodule.tar
-create-imodules.sh
 ```
 
-Then upload `$LABTAINER_DIR/imodule.tar` to the GitHub release `imodule` of the BRIDGE repository (the
-URL students give to `imodule`). One imodule can carry several labs: `create-imodules.sh` packs every lab
-committed in `$LABTAINER_DIR/labs`, so when the other BRIDGE labs are published, commit them there too
-and upload the one `imodule.tar`. Use `-d`: the lab names its registry in `start.config`, and Labtainer's test
+Then merge the version into `main` of BRIDGE and run the `imodule` workflow there (Actions > imodule >
+Run workflow, or `gh workflow run imodule.yml -R anlam-net/BRIDGE`). It packs `config/`, `instr_config/`
+and `docs/` of the lab from `main`, in the layout of Labtainer's `create-imodules.sh`, and replaces
+`lucid-ddos.tar` (this lab only) and `imodule.tar` (all BRIDGE labs) in the release `imodule`, the
+URLs students give to `imodule`. Use `-d`: the lab names its registry in `start.config`, and Labtainer's test
 registry (Lab Designer User Guide, section 9.2) applies only to labs without a `REGISTRY` entry.
 
 ## License

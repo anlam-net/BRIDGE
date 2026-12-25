@@ -1,0 +1,4 @@
+# Published BRIDGE labs, one per line: <folder>/<Labtainer lab>.
+# The imodule workflow (.github/workflows/imodule.yml) builds <Labtainer lab>.tar for each of them.
+# Add a lab here only when its images are on Docker Hub.
+DDoS_Lab/lucid-ddos

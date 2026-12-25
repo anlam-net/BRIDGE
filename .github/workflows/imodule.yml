@@ -1,0 +1,62 @@
+name: imodule
+
+# Builds the imodules of the published BRIDGE labs from main and uploads them to the release
+# "imodule" of this repository:
+#   <lab>.tar     one lab (config/, instr_config/, docs/), for students who want only that lab:
+#                 imodule https://github.com/<owner>/BRIDGE/releases/download/imodule/<lab>.tar
+#   imodule.tar   all published labs, for students who want every BRIDGE lab (labs added later come
+#                 with `imodule -u`): imodule https://github.com/<owner>/BRIDGE/releases/download/imodule/imodule.tar
+# The labs are listed in .github/imodule-labs.txt. Run it by hand (Actions > imodule > Run workflow)
+# after the lab's images were published with distrib/publish.py; the files have the layout of
+# Labtainer's create-imodules.sh (./<lab>/config, ./<lab>/instr_config, ./<lab>/docs).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: imodule
+  cancel-in-progress: false
+
+jobs:
+  imodule:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        # BRIDGE is a SHA-256 repository; actions/checkout supports only SHA-1 ones
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $AUTH" fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+      - name: Build
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          EPOCH=$(git log -1 --format=%ct)
+          TAR="tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@$EPOCH"
+          all=()
+          while read -r path; do
+            case "$path" in ''|'#'*) continue;; esac
+            lab=$(basename "$path"); parent=$(dirname "$path")
+            for d in config instr_config docs; do
+              test -d "$path/$d" || { echo "::error::$path/$d is missing"; exit 1; }
+            done
+            $TAR -C "$parent" -cf "out/$lab.tar" "./$lab/config" "./$lab/instr_config" "./$lab/docs"
+            mkdir -p all && tar -xf "out/$lab.tar" -C all
+            all+=("./$lab")
+            echo "$lab.tar: $(tar -tf out/$lab.tar | grep -vc '/$') files"
+          done < .github/imodule-labs.txt
+          test ${#all[@]} -gt 0
+          (cd all && $TAR -cf ../out/imodule.tar "${all[@]}")
+          ls -l out
+      - name: Upload to the release "imodule"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload imodule out/*.tar --clobber -R "$GITHUB_REPOSITORY"
