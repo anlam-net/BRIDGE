@@ -131,7 +131,11 @@ Then merge the version into `main` of BRIDGE and run the `imodule` workflow ther
 Run workflow, or `gh workflow run imodule.yml -R anlam-net/BRIDGE`). It packs `config/`, `instr_config/`
 and `docs/` of the lab from `main`, in the layout of Labtainer's `create-imodules.sh`, and replaces
 `DDoS_Lab.tar` (this lab only) and `imodule.tar` (all BRIDGE labs) in the release `imodule`, the
-URLs students give to `imodule`. Use `-d`: the lab names its registry in `start.config`, and Labtainer's test
+URLs students give to `imodule`; it also moves the tag `imodule` to that commit and rewrites the release
+notes. Students of earlier courses installed the lab from the archived repository
+[`anlam-net/DDoS_Lab`](https://github.com/anlam-net/DDoS_Lab); upload the new `imodule.tar` to its
+`imodule` release too, so that they get the update as well (`gh repo unarchive anlam-net/DDoS_Lab`,
+`gh release upload imodule imodule.tar --clobber -R anlam-net/DDoS_Lab`, `gh repo archive anlam-net/DDoS_Lab`). Use `-d`: the lab names its registry in `start.config`, and Labtainer's test
 registry (Lab Designer User Guide, section 9.2) applies only to labs without a `REGISTRY` entry.
 
 ## License
