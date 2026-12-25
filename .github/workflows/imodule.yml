@@ -7,7 +7,8 @@ name: imodule
 #                 imodule https://github.com/<owner>/BRIDGE/releases/download/imodule/<Folder>.tar
 #   imodule.tar   all published labs, for students who want every BRIDGE lab (labs added later come
 #                 with `imodule -u`): imodule https://github.com/<owner>/BRIDGE/releases/download/imodule/imodule.tar
-# The labs are listed in .github/imodule-labs.txt. Run it by hand (Actions > imodule > Run workflow)
+# It then moves the tag "imodule" to the commit it built from (so the release's source code archives
+# match) and rewrites the release notes from the list. The labs are listed in .github/imodule-labs.txt. Run it by hand (Actions > imodule > Run workflow)
 # after the lab's images were published with distrib/publish.py; the files have the layout of
 # Labtainer's create-imodules.sh (./<lab>/config, ./<lab>/instr_config, ./<lab>/docs).
 on:
@@ -61,3 +62,36 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload imodule out/*.tar --clobber -R "$GITHUB_REPOSITORY"
+      - name: Move the tag "imodule" to this commit
+        # the release's "Source code" archives then match the imodules; the tag name, and so the
+        # students' URLs, stay the same (the lab CI does not run on tag pushes)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git tag -f imodule HEAD
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $AUTH" push -q -f origin refs/tags/imodule
+      - name: Release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/imodule"
+          {
+            echo "Imodules of the published BRIDGE labs, for the \`labtainer-student\` terminal of a Labtainer VM."
+            echo "Add the labs you need, one command per lab, or every lab at once; each URL is added once,"
+            echo "then start a lab with \`labtainer <lab>\`. Updates come with \`imodule -u\`."
+            echo
+            echo "| Lab folder | Labtainer lab | Install |"
+            echo "| --- | --- | --- |"
+            while read -r path; do
+              case "$path" in ''|'#'*) continue;; esac
+              folder=$(basename "$(dirname "$path")"); lab=$(basename "$path")
+              echo "| [\`$folder\`]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/main/$folder) | \`$lab\` | \`imodule $URL/$folder.tar\` |"
+            done < .github/imodule-labs.txt
+            echo "| all labs | | \`imodule $URL/imodule.tar\` |"
+            echo
+            echo "Built from $(git rev-parse --short HEAD) on $(date -u +%Y-%m-%d) by the \`imodule\` workflow."
+          } > notes.md
+          cat notes.md
+          gh release edit imodule --notes-file notes.md -R "$GITHUB_REPOSITORY"

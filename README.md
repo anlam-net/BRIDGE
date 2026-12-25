@@ -117,7 +117,8 @@ LICENSE                       license of the repository (MIT)
    [`imodule`](.github/workflows/imodule.yml) workflow (Actions > imodule > Run workflow, or
    `gh workflow run imodule.yml -R anlam-net/BRIDGE`). It builds `<Name_Lab>.tar` (named after the lab folder) for every listed lab and
    `imodule.tar` with all of them, in the layout of Labtainer's `create-imodules.sh`, and uploads them
-   to the `imodule` release. Do not rename the release or the files: they are the students' URLs.
+   to the `imodule` release; it also moves the tag `imodule` to that commit (the release's source code
+   archives) and rewrites the release notes. Do not rename the release or the files: they are the students' URLs.
 5. **This README.** Add or update the lab's row in the [Labs](#labs) table (with its imodule link) and
    its images in the [Docker Hub images](#docker-hub-images) table.
 
