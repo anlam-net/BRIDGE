@@ -126,10 +126,7 @@ LICENSE                       license of the repository (MIT)
 
 Change the files in the lab's folder and push; its CI checks the change. When the students need the
 new version, publish the images again (`publish.py -d`) and run the `imodule` workflow, as in steps 3
-and 4; it replaces both the lab's `<Name_Lab>.tar` and `imodule.tar` in the release. A lab that moved
-into BRIDGE from a repository of its own also needs the new `imodule.tar` in that repository's release
-(for the DDoS lab: the archived `anlam-net/DDoS_Lab`, see [`DDoS_Lab/README.md`](DDoS_Lab/README.md)),
-because students who installed it from the old URL update from there.
+and 4; it replaces both the lab's `<Name_Lab>.tar` and `imodule.tar` in the release.
 
 Labtainer never refreshes an installed lab by itself. Students who installed an earlier version update
 it with
