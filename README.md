@@ -9,20 +9,32 @@ license, so the labs can be developed side by side without touching each other.
 <!-- One row per lab, in the order the labs were added. Update the row when the lab's status changes.
      Status: Planned | In development | Published (images on Docker Hub, lab in the imodule) -->
 
-| Folder | Labtainer lab | Topic | Status |
-| --- | --- | --- | --- |
-| [`DDoS_Lab/`](DDoS_Lab/) | `lucid-ddos` | CNN-based DDoS detection (LUCID) step by step, controlled experiments, live post-lab defence and post-incident report | Published |
-| – | – | Adversarial machine learning | Planned |
-| – | – | Blockchain | Planned |
-| – | – | Software vulnerabilities | Planned |
+| Folder | Labtainer lab | Topic | Status | imodule |
+| --- | --- | --- | --- | --- |
+| [`DDoS_Lab/`](DDoS_Lab/) | `lucid-ddos` | CNN-based DDoS detection (LUCID) step by step, controlled experiments, live post-lab defence and post-incident report | Published | [`lucid-ddos.tar`](https://github.com/anlam-net/BRIDGE/releases/download/imodule/lucid-ddos.tar) |
+| – | – | Adversarial machine learning | Planned | – |
+| – | – | Blockchain | Planned | – |
+| – | – | Software vulnerabilities | Planned | – |
 
 ## Using the labs
 
-Add the published labs to Labtainer once (run it again after a lab is added or updated), then start a
-lab by its Labtainer name:
+Every published lab has an imodule of its own, and one more imodule carries all of them. In the
+`labtainer-student` terminal of a Labtainer VM, add either the labs you need, one command per lab,
+
+```bash
+imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/<lab>.tar
+# for example: imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/lucid-ddos.tar
+```
+
+or every BRIDGE lab at once (labs published later then come with `imodule -u`):
 
 ```bash
 imodule https://github.com/anlam-net/BRIDGE/releases/download/imodule/imodule.tar
+```
+
+Each URL is added once. Then start a lab by its Labtainer name:
+
+```bash
 labtainer <lab>            # for example: labtainer lucid-ddos
 ```
 
@@ -78,6 +90,8 @@ the DDoS lab over SSH and can serve as an example for the other labs.
 
 ```
 .github/workflows/<lab>.yml   CI of one lab; runs only when that lab's folder changes
+.github/workflows/imodule.yml builds the imodules (<lab>.tar, imodule.tar) and uploads them (run by hand)
+.github/imodule-labs.txt      the published labs that go into the imodules
 <Lab_Folder>/                 one lab:
     README.md                     what the lab teaches, layout, developer tools, publishing
     LICENSE                       authors of the lab and terms of the parts taken from other projects
@@ -97,19 +111,20 @@ LICENSE                       license of the repository (MIT)
    BRIDGE is a SHA-256 git repository and `actions/checkout` supports only SHA-1 repositories.
 3. **Registry.** Set `REGISTRY anlamnetlab` in the lab's `config/start.config` and publish the images
    with Labtainer's `distrib/publish.py -d -l <lab>` (they become `anlamnetlab/<lab>.<container>.student`).
-4. **imodule.** In the Labtainer VM, commit the lab in `$LABTAINER_DIR/labs` next to the other BRIDGE
-   labs, run `create-imodules.sh` and upload the one `$LABTAINER_DIR/imodule.tar` to the `imodule`
-   release of this repository (`gh release upload imodule imodule.tar --clobber`). The imodule carries
-   all the published labs, so build it with every BRIDGE lab committed, not only the new one. Details:
-   [`DDoS_Lab/README.md`](DDoS_Lab/README.md), "Publishing a new version".
-5. **This README.** Add or update the lab's row in the [Labs](#labs) table and its images in the
-   [Docker Hub images](#docker-hub-images) table.
+4. **imodule.** Once the images are on Docker Hub, add `<Name_Lab>/<lab>` to
+   [`.github/imodule-labs.txt`](.github/imodule-labs.txt), merge it into `main` and run the
+   [`imodule`](.github/workflows/imodule.yml) workflow (Actions > imodule > Run workflow, or
+   `gh workflow run imodule.yml -R anlam-net/BRIDGE`). It builds `<lab>.tar` for every listed lab and
+   `imodule.tar` with all of them, in the layout of Labtainer's `create-imodules.sh`, and uploads them
+   to the `imodule` release. Do not rename the release or the files: they are the students' URLs.
+5. **This README.** Add or update the lab's row in the [Labs](#labs) table (with its imodule link) and
+   its images in the [Docker Hub images](#docker-hub-images) table.
 
 ## Updating a lab
 
 Change the files in the lab's folder and push; its CI checks the change. When the students need the
-new version, publish the images again (`publish.py -d`), rebuild the imodule with all the labs and
-upload it to the `imodule` release (`--clobber` replaces the old file), as in steps 3 and 4.
+new version, publish the images again (`publish.py -d`) and run the `imodule` workflow, as in steps 3
+and 4; it replaces both the lab's `<lab>.tar` and `imodule.tar` in the release.
 
 Labtainer never refreshes an installed lab by itself. Students who installed an earlier version update
 it with
