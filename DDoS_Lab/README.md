@@ -19,7 +19,7 @@ The dataset is the CIC-DDoS2019 sample that the LUCID authors publish with their
 ICCST 2019) together with a recording of the lab network (benign users, SYN and HTTP floods), the
 network the post-lab defends. Source, citation and licence: `lucid-ddos/server/home_tar/data/README.txt`.
 
-The student manual is [`lucid-ddos/docs/lucid-ddos.pdf`](lucid-ddos/docs/lucid-ddos.pdf): theory,
+The student manual is [`lucid-ddos/docs/DDoS_Lab.pdf`](lucid-ddos/docs/DDoS_Lab.pdf): theory,
 setup, every command with its expected output, the analyses, the post-lab and the
 post-incident report. Labtainer links to it when the lab starts.
 
